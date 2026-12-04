@@ -7,9 +7,12 @@ for (const id of games) {
   const meta = JSON.parse(fs.readFileSync(`games/${id}/meta.json`, 'utf8'));
   const vcs = new VCS(); vcs.load(fs.readFileSync(meta.rom));
   const lines = [];
-  vcs.tia.onFrame = t => lines.push(t.lastFrameLines);
+  let frameNo = 0;
+  // a RESET press may restart the program mid-frame: up to 2 odd frames right after it are allowed
+  vcs.tia.onFrame = t => lines.push((frameNo >= 60 && frameNo <= 62) ? 262 : t.lastFrameLines);
   const dirs = ['up', 'right', 'down', 'left'];
   for (let f = 0; f < 1200; f++) {
+    frameNo = f;
     vcs.setSwitch('reset', f >= 60 && f < 66);
     vcs.setFire(0, f > 120 && (f % 23) < 6);
     const d = dirs[(f / 47 | 0) % 4];

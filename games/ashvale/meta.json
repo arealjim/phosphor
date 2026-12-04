@@ -1,5 +1,131 @@
-{"id":"ashvale","title":"ASHVALE","tagline":"Work in progress — relight the beacons","genre":"Action RPG · in development","rom":"roms/ashvale.bin","wip":true,
- "story":"Wren, a young lantern-bearer, crosses the ash-covered vale to relight three beacon shrines and drive back the Hollow. This cartridge is still being built — expect it to misbehave.",
- "controls":[["Joystick","Walk"],["Fire","Sword"],["Reset","Start"],["Select","Inventory"]],
- "theme":{"bg":"#0d0a0a","bg2":"#2a1a14","accent":"#ff8a3d","accent2":"#c9b79c","text":"#f1e9dd"},
- "characters":[{"name":"Wren","role":"lantern-bearer","pixels":["..XXXX..",".XXXXXX.","..oooo..","..oooo..",".RRRRRR.","RRRRRRRR","..RRRR..","..R..R.."],"palette":{"X":"#c08030","o":"#f0c090","R":"#c04060"}}]}
+{
+ "id": "ashvale",
+ "title": "ASHVALE",
+ "tagline": "Carry the lantern. Relight the vale.",
+ "genre": "Action RPG",
+ "rom": "roms/ashvale.bin",
+ "story": "Ash has buried the vale and the Hollow walks where the beacons once burned. Wren, the last lantern-bearer, must cross the grey country, brave the Ember Barrow and the Drowned Chapel, and carry fire back to all three shrines.",
+ "controls": [
+  [
+   "Joystick",
+   "Walk (one of four directions)"
+  ],
+  [
+   "Fire",
+   "Swing the sword"
+  ],
+  [
+   "Reset",
+   "Start / restart the game"
+  ],
+  [
+   "Select",
+   "Pause: map of the vale, keys and beacons"
+  ]
+ ],
+ "theme": {
+  "bg": "#100b0a",
+  "bg2": "#2b1913",
+  "accent": "#ff8a3d",
+  "accent2": "#c9a05a",
+  "text": "#f3e6d2"
+ },
+ "characters": [
+  {
+   "name": "Wren",
+   "role": "the lantern-bearer",
+   "pixels": [
+    "..HHHH..",
+    ".HHHHHH.",
+    ".F.FF.F.",
+    "..FFFF..",
+    ".CCCCCC.",
+    "C.CCCC.C",
+    "..DDDD..",
+    "..K..K.."
+   ],
+   "palette": {
+    "H": "#926400",
+    "F": "#f7ab8b",
+    "C": "#92274c",
+    "D": "#676767",
+    "K": "#5c2f00"
+   }
+  },
+  {
+   "name": "Hollow Shade",
+   "role": "drifts through walls",
+   "pixels": [
+    "..VVVV..",
+    ".VVVVVV.",
+    "vv.vv.vv",
+    "vvvvvvvv",
+    "WWWWWWWW",
+    "WWWWWWWW",
+    "wwwwwwww",
+    "w.w.w.w."
+   ],
+   "palette": {
+    "V": "#cca1ff",
+    "v": "#ae80ff",
+    "W": "#9261fd",
+    "w": "#5c2bc3"
+   }
+  },
+  {
+   "name": "Cinder Warden",
+   "role": "keeper of the Ember Barrow",
+   "pixels": [
+    "..F..F..",
+    ".FF..FF.",
+    ".hhhhhh.",
+    "HHHHHHHH",
+    "H..HH..H",
+    "HHHHHHHH",
+    ".m.mm.m.",
+    "..hhhh..",
+    "SSSSSSSS",
+    "SS.SS.SS",
+    "ss.ss.ss",
+    "SSSSSSSS",
+    "..kkkk..",
+    ".kk..kk.",
+    ".kk..kk.",
+    "kkk..kkk"
+   ],
+   "palette": {
+    "F": "#edef75",
+    "h": "#676767",
+    "H": "#828282",
+    "m": "#a6502b",
+    "S": "#8b3610",
+    "s": "#701a00",
+    "k": "#5c2f00"
+   }
+  },
+  {
+   "name": "Beacon",
+   "role": "one of three shrines to relight",
+   "pixels": [
+    "...F....",
+    "..FF.F..",
+    ".fffff..",
+    ".oooooo.",
+    "SSSSSSSS",
+    ".ssssss.",
+    "..ssss..",
+    "...SS...",
+    "..ssss..",
+    ".tttttt."
+   ],
+   "palette": {
+    "F": "#edef75",
+    "f": "#e5bc61",
+    "o": "#a6502b",
+    "S": "#828282",
+    "s": "#676767",
+    "t": "#4c4c4c"
+   }
+  }
+ ]
+}
