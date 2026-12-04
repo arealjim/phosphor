@@ -53,7 +53,7 @@ button { font: inherit; color: inherit; }
 .actor { display: grid; justify-items: center; gap: 6px; padding: 12px 12px 10px; min-width: 96px; border-radius: 14px;
   background: color-mix(in srgb, var(--bg2) 70%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
   backdrop-filter: blur(4px); }
-.actor canvas { image-rendering: pixelated; height: 64px; width: auto; animation: bob 2.4s ease-in-out infinite; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 50%, transparent)); }
+.actor canvas { image-rendering: pixelated; height: auto; width: auto; max-height: 64px; max-width: 120px; animation: bob 2.4s ease-in-out infinite; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 50%, transparent)); }
 .actor:nth-child(2) canvas { animation-delay: -.6s; } .actor:nth-child(3) canvas { animation-delay: -1.2s; } .actor:nth-child(4) canvas { animation-delay: -1.8s; }
 .actor b { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 .actor span { font-size: 11px; opacity: .65; max-width: 12ch; text-align: center; line-height: 1.25; }
