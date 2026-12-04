@@ -1,5 +1,128 @@
-{"id":"morningstar","title":"MORNINGSTAR","tagline":"Work in progress — no gun, just momentum","genre":"Arcade · in development","rom":"roms/morningstar.bin","wip":true,
- "story":"You pilot a tiny ship dragging a spiked orb on a chain. You cannot shoot: swing the orb with momentum to smash what comes for you. This cartridge is still being built — expect it to misbehave.",
- "controls":[["Joystick","Fly — the orb swings behind you"],["Fire","Tighten the chain for a faster whip"],["Reset","Start"],["Select","Variant"]],
- "theme":{"bg":"#05040f","bg2":"#1b1240","accent":"#ffb347","accent2":"#7fd6ff","text":"#f5efe6"},
- "characters":[{"name":"Jelly","role":"drifter","pixels":["..XXXX..",".XXXXXX.","XXoXXoXX","XXXXXXXX","X.X..X.X",".X.X.X.X"],"palette":{"X":"#e070c0","o":"#401040"}}]}
+{
+ "id": "morningstar",
+ "title": "MORNINGSTAR",
+ "tagline": "No gun. Just momentum and a spiked orb on a chain.",
+ "genre": "Arcade",
+ "rom": "roms/morningstar.bin",
+ "story": "Your little gyre-ship was built to tow, not to fight. When the swarm came you welded a spiked orb to the tow chain and learned to swing. Keep it spinning: an orb at speed shatters anything, a slow one only bumps.",
+ "controls": [
+  [
+   "Joystick",
+   "Fly; the orb swings on its chain behind you"
+  ],
+  [
+   "Fire",
+   "Hold to haul the chain in: shorter, faster whip"
+  ],
+  [
+   "Reset",
+   "Start / restart"
+  ],
+  [
+   "Select",
+   "Choose GAME 1 (normal), 2 (starts at wave 4), 3 (fast, 5 ships)"
+  ]
+ ],
+ "theme": {
+  "bg": "#07041a",
+  "bg2": "#2a0a4a",
+  "accent": "#ffb347",
+  "accent2": "#5fd0ff",
+  "text": "#f3ecff"
+ },
+ "characters": [
+  {
+   "name": "Gyre",
+   "role": "your ship — it cannot shoot",
+   "pixels": [
+    "...aa...",
+    ".b.bb.b.",
+    "..cccc..",
+    "ddd..ddd",
+    "eee..eee",
+    "..ffff..",
+    ".g.gg.g.",
+    "...hh..."
+   ],
+   "palette": {
+    "a": "#e1e1e1",
+    "b": "#a9f4ff",
+    "c": "#82d3ed",
+    "d": "#5fb6d1",
+    "e": "#73a4fb",
+    "f": "#5287e3",
+    "g": "#376bc6",
+    "h": "#5557de"
+   }
+  },
+  {
+   "name": "Jelly",
+   "role": "drifter — wanders, one hit",
+   "pixels": [
+    "..aaaa..",
+    ".bbbbbb.",
+    "cc.cc.cc",
+    "cccccccc",
+    ".dddddd.",
+    ".e.e.e.e",
+    "f.f.f.f.",
+    ".g.g.g.."
+   ],
+   "palette": {
+    "a": "#ffbcff",
+    "b": "#f797f0",
+    "c": "#dc75d4",
+    "d": "#c355ba",
+    "e": "#af56e5",
+    "f": "#923bc8",
+    "g": "#7646df"
+   }
+  },
+  {
+   "name": "Hunter",
+   "role": "chaser — homes on your ship",
+   "pixels": [
+    "a......a",
+    "aa....aa",
+    "bbb..bbb",
+    ".cccccc.",
+    ".d.dd.d.",
+    "..eeee..",
+    "...ff...",
+    "........"
+   ],
+   "palette": {
+    "a": "#e37c9f",
+    "b": "#ca5c82",
+    "c": "#dc8a68",
+    "d": "#ffdf8b",
+    "e": "#c26c47",
+    "f": "#ad4166"
+   }
+  },
+  {
+   "name": "Carapace",
+   "role": "armoured — only a fast orb breaks it",
+   "pixels": [
+    "..aaaa..",
+    ".bbbbbb.",
+    "cc.cc.cc",
+    "dddddddd",
+    "e.eeee.e",
+    "ffffffff",
+    ".g.gg.g.",
+    "h......h"
+   ],
+   "palette": {
+    "a": "#e1e1e1",
+    "b": "#bebebe",
+    "c": "#cbcd49",
+    "d": "#9f9f9f",
+    "e": "#adb01f",
+    "f": "#828282",
+    "g": "#919300",
+    "h": "#676767"
+   }
+  }
+ ]
+}
