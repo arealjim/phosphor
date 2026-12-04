@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phosphor — an Atari 2600 in your browser</title>
+<meta name="description" content="A vanilla-JavaScript Atari 2600 emulator with three original cartridges. Works offline.">
+<meta name="theme-color" content="#0b0a12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-game="">
+<canvas id="backdrop" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"></span>PHOSPHOR <small>VCS-2600</small></div>
+  <nav class="tools">
+    <button id="btn-install" class="chip" hidden>Install</button>
+    <label class="chip" title="Load your own .bin cartridge">Load ROM<input id="file-rom" type="file" accept=".bin,.a26,.rom" hidden></label>
+    <button id="btn-help" class="chip" aria-expanded="false">Keys</button>
+  </nav>
+</header>
+
+<main class="stage">
+  <section class="info" aria-live="polite">
+    <p class="genre" id="g-genre"></p>
+    <h1 class="title" id="g-title">PHOSPHOR</h1>
+    <p class="tagline" id="g-tagline"></p>
+    <p class="story" id="g-story"></p>
+    <div class="cast" id="g-cast"></div>
+    <dl class="controls" id="g-controls"></dl>
+  </section>
+
+  <section class="tv-wrap">
+    <div class="tv" id="tv">
+      <div class="screen" id="screen">
+        <canvas id="screen-canvas" width="160" height="210"></canvas>
+        <div class="crt" aria-hidden="true"></div>
+        <div class="overlay" id="overlay">
+          <button id="btn-play" class="play">▶ PLAY</button>
+          <p class="hint" id="play-hint">Attract mode — press play to take the controls</p>
+        </div>
+        <div class="status" id="status"></div>
+      </div>
+    </div>
+    <div class="console" role="group" aria-label="Console switches">
+      <button class="sw" id="sw-select" title="Game select (1 / Shift)"><span></span>SELECT</button>
+      <button class="sw" id="sw-reset" title="Game reset (2 / Enter)"><span></span>RESET</button>
+      <button class="sw toggle" id="sw-diff" aria-pressed="false" title="Left difficulty A/B"><span></span><i class="lbl">DIFF <b>B</b></i></button>
+      <button class="sw toggle" id="sw-phos" aria-pressed="true" title="Phosphor persistence"><span></span>GLOW</button>
+      <button class="sw toggle" id="sw-sound" aria-pressed="true" title="Sound (M)"><span></span>SOUND</button>
+      <button class="sw" id="sw-full" title="Fullscreen (F)"><span></span>FULL</button>
+    </div>
+  </section>
+</main>
+
+<section class="carts" aria-label="Choose a cartridge">
+  <button class="nav prev" id="cart-prev" aria-label="Previous cartridge">‹</button>
+  <div class="cart-row" id="cart-row" role="listbox"></div>
+  <button class="nav next" id="cart-next" aria-label="Next cartridge">›</button>
+</section>
+
+<div class="touch" id="touch" aria-hidden="true">
+  <div class="dpad" id="dpad"><i data-d="up"></i><i data-d="left"></i><i data-d="right"></i><i data-d="down"></i><b></b></div>
+  <div class="touch-btns">
+    <button data-k="select">SEL</button><button data-k="reset">RST</button>
+    <button class="fire" data-k="fire">FIRE</button>
+  </div>
+</div>
+
+<dialog id="help">
+  <h2>Controls</h2>
+  <table>
+    <tr><th>Joystick</th><td>Arrow keys / WASD · gamepad stick or d-pad · on-screen pad</td></tr>
+    <tr><th>Fire</th><td>Space / Z / K · gamepad A</td></tr>
+    <tr><th>Reset</th><td>Enter / 2 · gamepad Start</td></tr>
+    <tr><th>Select</th><td>Shift / 1 · gamepad Back</td></tr>
+    <tr><th>Back to the shelf</th><td>Esc</td></tr>
+    <tr><th>Pick cartridge</th><td>← → or Q / E on the shelf</td></tr>
+    <tr><th>Sound / Fullscreen</th><td>M / F</td></tr>
+  </table>
+  <p>Everything runs on a cycle-stepped 6507 + TIA + RIOT emulator written in plain JavaScript. After the first visit the page works offline.</p>
+  <form method="dialog"><button class="chip">Close</button></form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
