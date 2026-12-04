@@ -66,14 +66,14 @@ function runPass(source, ctx) {
     symbols: new Map(), prev: ctx.prev, final: ctx.final,
     pc: 0, rorgDelta: 0, firstOrg: null, uninit: false,
     out: new Map(), maxOff: 0, lastGlobal: '', macros: new Map(), echo: [],
-    readFile: ctx.readFile, baseDir: ctx.baseDir, unresolved: false, uid: 0,
+    readFile: ctx.readFile, baseDir: ctx.baseDir, unresolved: false, uid: 0, banks: new Map(),
   };
   processLines(splitLines(source, 'main'), st, ctx.baseDir);
   // build binary
   const size = st.maxOff;
   const bin = new Uint8Array(size).fill(0xff);
   for (const [o, b] of st.out) if (o >= 0 && o < size) bin[o] = b;
-  return { bin, symbols: st.symbols, echo: st.echo };
+  return { bin, symbols: st.symbols, banks: st.banks, echo: st.echo };
 }
 
 function splitLines(src, file) {
@@ -181,6 +181,8 @@ function qualify(name, st) {
 function defineLabel(name, st) {
   if (!name.startsWith('.')) st.lastGlobal = name;
   st.symbols.set(qualify(name, st), st.pc);
+  // remember which 4K bank of the file a code label lives in (for profilers / debuggers)
+  if (!st.uninit && st.firstOrg !== null) st.banks.set(qualify(name, st), (st.pc - st.rorgDelta - st.firstOrg) >> 12);
 }
 function isKnown(name, st) { return st.symbols.has(qualify(name, st)) || st.prev.has(qualify(name, st)); }
 
@@ -409,7 +411,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
     fs.writeFileSync(outp, r.bin);
     for (const e of r.echo) console.log(e);
     const si = rest.indexOf('--sym');
-    if (si >= 0) fs.writeFileSync(rest[si + 1], [...r.symbols].sort((a, b) => a[1] - b[1]).map(([k, v]) => `${v.toString(16).padStart(4, '0')} ${k}`).join('\n') + '\n');
+    if (si >= 0) fs.writeFileSync(rest[si + 1], [...r.symbols].sort((a, b) => a[1] - b[1]).map(([k, v]) => `${v.toString(16).padStart(4, '0')} ${k}${r.banks.has(k) ? ' ' + r.banks.get(k) : ''}`).join('\n') + '\n');
     console.log(`${outp}: ${r.bin.length} bytes`);
   } catch (e) { console.error(e.message); process.exit(1); }
 }

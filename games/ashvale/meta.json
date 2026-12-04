@@ -1,0 +1,5 @@
+{"id":"ashvale","title":"ASHVALE","tagline":"Work in progress — relight the beacons","genre":"Action RPG · in development","rom":"roms/ashvale.bin","wip":true,
+ "story":"Wren, a young lantern-bearer, crosses the ash-covered vale to relight three beacon shrines and drive back the Hollow. This cartridge is still being built — expect it to misbehave.",
+ "controls":[["Joystick","Walk"],["Fire","Sword"],["Reset","Start"],["Select","Inventory"]],
+ "theme":{"bg":"#0d0a0a","bg2":"#2a1a14","accent":"#ff8a3d","accent2":"#c9b79c","text":"#f1e9dd"},
+ "characters":[{"name":"Wren","role":"lantern-bearer","pixels":["..XXXX..",".XXXXXX.","..oooo..","..oooo..",".RRRRRR.","RRRRRRRR","..RRRR..","..R..R.."],"palette":{"X":"#c08030","o":"#f0c090","R":"#c04060"}}]}

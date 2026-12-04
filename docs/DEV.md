@@ -73,3 +73,16 @@ node tools/run.js roms/x.bin --frames 600 \
 ```
 PNGs are 2× scaled with 2:1 wide pixels (looks like a TV). Use them — look at your frames.
 WAV is the raw TIA output at 31440 Hz.
+
+## Profiler (tools/profile.js) — when a frame is not 262 lines
+
+```
+node tools/profile.js roms/x.bin --asm games/x/x.asm --frames 600 --input "60-64:reset,100-300:right+fire"
+```
+Prints the frame structure (VSYNC / top VBLANK / visible / bottom line counts, worst frames), every
+**timer overrun** (a VBLANK or overscan period whose code was still running when the RIOT timer hit 0,
+how many cycles over, and the labels that cost the most cycles in that period), **long kernel lines**
+(77–151 cycles between two WSYNCs in the visible area: a line that ran long and swallowed a scanline —
+check whether it is deliberate), and a CPU jam with its label. `--asm` re-assembles the source to get
+bank-aware labels (`--sym file` also works; the assembler's `--sym` output now carries a bank column).
+`--from N` ignores frames before N, `--json` for machine-readable output.

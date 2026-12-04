@@ -1,0 +1,5 @@
+{"id":"morningstar","title":"MORNINGSTAR","tagline":"Work in progress — no gun, just momentum","genre":"Arcade · in development","rom":"roms/morningstar.bin","wip":true,
+ "story":"You pilot a tiny ship dragging a spiked orb on a chain. You cannot shoot: swing the orb with momentum to smash what comes for you. This cartridge is still being built — expect it to misbehave.",
+ "controls":[["Joystick","Fly — the orb swings behind you"],["Fire","Tighten the chain for a faster whip"],["Reset","Start"],["Select","Variant"]],
+ "theme":{"bg":"#05040f","bg2":"#1b1240","accent":"#ffb347","accent2":"#7fd6ff","text":"#f5efe6"},
+ "characters":[{"name":"Jelly","role":"drifter","pixels":["..XXXX..",".XXXXXX.","XXoXXoXX","XXXXXXXX","X.X..X.X",".X.X.X.X"],"palette":{"X":"#e070c0","o":"#401040"}}]}

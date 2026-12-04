@@ -1,0 +1,127 @@
+{
+  "id": "neonhorizon",
+  "title": "NEON HORIZON",
+  "tagline": "Fly the beat into a sunset that never ends",
+  "genre": "Pseudo-3D Rhythm Flight",
+  "rom": "roms/neonhorizon.bin",
+  "story": "Somewhere past the last city light, a grid runs flat to a striped sun that never quite sets. You fly the VECTOR runner down it in time with the music: thread the neon gates on the beat and the soundtrack swells, the floor starts to pulse and the sky turns from dusk to night to aurora.",
+  "controls": [
+    [
+      "Joystick",
+      "Steer left/right, climb and dive (watch your beacon on the grid)"
+    ],
+    [
+      "Fire",
+      "Start from the title screen, or after GAME OVER"
+    ],
+    [
+      "Reset",
+      "Start / restart a run"
+    ],
+    [
+      "Select",
+      "Choose the starting stage on the title screen"
+    ]
+  ],
+  "theme": {
+    "bg": "#12061f",
+    "bg2": "#2b0d45",
+    "accent": "#ff4fd8",
+    "accent2": "#3fe6ff",
+    "text": "#f6e9ff"
+  },
+  "characters": [
+    {
+      "name": "VECTOR",
+      "role": "Your ship — banks as you steer",
+      "pixels": [
+        "...aa...",
+        "..bbbb..",
+        ".cccccc.",
+        "ddd..ddd",
+        "ee....ee",
+        ".ff..ff."
+      ],
+      "palette": {
+        "a": "#e1e1e1",
+        "b": "#bae5ff",
+        "c": "#82d3ed",
+        "d": "#5fb6d1",
+        "e": "#7172fc",
+        "f": "#e5bc61"
+      }
+    },
+    {
+      "name": "Neon Gate",
+      "role": "Fly through it on the beat: combo +1",
+      "pixels": [
+        "aaaaaaaa",
+        "aaaaaaaa",
+        "a......a",
+        "d......d",
+        "d......d",
+        "d......d",
+        "g......g",
+        "g......g",
+        "g......g",
+        "g......g",
+        "g......g",
+        "g......g",
+        "g......g",
+        "g......g",
+        "gggggggg",
+        "gggggggg"
+      ],
+      "palette": {
+        "a": "#bae5ff",
+        "d": "#94c2ff",
+        "g": "#82d3ed"
+      }
+    },
+    {
+      "name": "Crystal Pylon",
+      "role": "Obstacle: dodge it or fly over it",
+      "pixels": [
+        "...aa...",
+        "...aa...",
+        "...cc...",
+        "..cccc..",
+        "..eeee..",
+        "..eeee..",
+        "..gggg..",
+        ".gggggg.",
+        ".iiiiii.",
+        ".iiiiii.",
+        ".kkkkkk.",
+        "kkkkkkkk",
+        "mmmmmmmm",
+        "mmmmmmmm"
+      ],
+      "palette": {
+        "a": "#c26c47",
+        "c": "#ae7f13",
+        "e": "#dc8a68",
+        "g": "#c99d3a",
+        "i": "#f7ab8b",
+        "k": "#e5bc61",
+        "m": "#ffcfb1"
+      }
+    },
+    {
+      "name": "Energy Orb",
+      "role": "Pickup: restores a shield",
+      "pixels": [
+        "..aa....",
+        ".bbbb...",
+        "bb..bb..",
+        "aa..aa..",
+        ".bbbb...",
+        "..bb...."
+      ],
+      "palette": {
+        "a": "#84e588",
+        "b": "#7ce0ba"
+      }
+    }
+  ]
+}

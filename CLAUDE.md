@@ -13,6 +13,7 @@ node tools/build-site.js        # build every ROM, games.json, icons, sw.js — 
 node tests/cpu.js               # CPU spot checks
 node tests/smoke.js             # every cartridge: 20 s scripted play, 262 lines/frame, no CPU jam
 node tools/run.js roms/x.bin --frames 300 --png shot.png@120   # look at a frame
+node tools/profile.js roms/x.bin --asm games/x/x.asm            # why a frame isn't 262 lines, and which labels ate the cycles
 python3 -m http.server 8765 --bind 127.0.0.1                   # local preview at http://127.0.0.1:8765
 ```
 
